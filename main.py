@@ -20,6 +20,7 @@ def check_sentence(text: str) -> None:
     """Hold the line to the gate: one line, one sentence, short."""
     assert 1 <= len(text) <= 139, "entry must be 1-139 characters"
     assert text == text.strip(), "entry must not have surrounding whitespace"
+    assert "  " not in text, "entry must use single spaces"
     assert "\n" not in text, "entry must be a single line"
     assert text.endswith("."), "entry must end as a sentence"
     assert text.count(".") == 1, "entry must be a single sentence"
